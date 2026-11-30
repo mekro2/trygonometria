@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Trygonometria – zrozum, zanim zapamiętasz</title>
+  <meta name="description" content="Interaktywny kurs trygonometrii dla liceum: trójkąt prostokątny, okrąg jednostkowy, wykresy, wzory, równania, twierdzenia sinusów i cosinusów. Z oznaczeniem poziomu podstawowego i rozszerzonego (CKE).">
+  <meta name="theme-color" content="#0f1226">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1226'/%3E%3Cpath d='M8 36 Q20 6 32 36 T56 36' fill='none' stroke='%23ff6b6b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/katex/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="vendor/katex/dist/katex.min.js"></script>
+  <script defer src="vendor/katex/dist/contrib/auto-render.min.js"></script>
+  <script defer src="js/core.js"></script>
+  <script defer src="js/widgets1.js"></script>
+  <script defer src="js/widgets2.js"></script>
+  <script defer src="js/widgets3.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/quiz.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-filter="all">
+<a class="sr-only" href="#tresc">Przejdź do treści</a>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Otwórz spis rozdziałów" aria-expanded="false" aria-controls="sidenav">☰</button>
+  <a class="brand" href="#start"><span>∿</span> <b>Trygonometria</b></a>
+  <div class="spacer"></div>
+  <div class="level-switch" role="group" aria-label="Pokaż poziom materiału">
+    <button type="button" data-lv="all" aria-pressed="true" title="Pokaż cały materiał: podstawa, rozszerzenie i uzupełnienia">Wszystko</button>
+    <button type="button" data-lv="p" aria-pressed="false" title="Tylko poziom podstawowy (ukrywa rozszerzenie i uzupełnienia)">Podstawa</button>
+    <button type="button" data-lv="r" aria-pressed="false" title="Tylko rozszerzenie (pomija rozdziały i przykłady wyłącznie podstawowe)">Rozszerzenie</button>
+  </div>
+  <div class="progress-top" id="progressTop"></div>
+</header>
+
+<nav class="sidenav" id="sidenav" aria-label="Spis rozdziałów">
+  <h2>Rozdziały</h2>
+  <a href="#rozdzial-1" data-ch="1" data-level="p"><span class="num">1</span>Trójkąt prostokątny<span class="mini lvl lvl-p">P</span></a>
+  <a href="#rozdzial-2" data-ch="2" data-level="p"><span class="num">2</span>Kąty 0°, 30°, 45°, 60°, 90°<span class="mini lvl lvl-p">P</span></a>
+  <a href="#rozdzial-3" data-ch="3"><span class="num">3</span>Okrąg jednostkowy i radiany<span class="mini lvl lvl-p">P+R</span></a>
+  <a href="#rozdzial-4" data-ch="4" data-level="r"><span class="num">4</span>Wykresy funkcji<span class="mini lvl lvl-r">R</span></a>
+  <a href="#rozdzial-5" data-ch="5"><span class="num">5</span>Tożsamości i wzory redukcyjne<span class="mini lvl lvl-p">P+R</span></a>
+  <a href="#rozdzial-6" data-ch="6" data-level="r"><span class="num">6</span>Suma, różnica, kąt podwojony<span class="mini lvl lvl-r">R</span></a>
+  <a href="#rozdzial-7" data-ch="7" data-level="r"><span class="num">7</span>Równania i nierówności<span class="mini lvl lvl-r">R</span></a>
+  <a href="#rozdzial-8" data-ch="8"><span class="num">8</span>Pole i twierdzenia o trójkącie<span class="mini lvl lvl-p">P+R</span></a>
+  <h2 style="margin-top:18px">Powtórka</h2>
+  <a href="#powtorka"><span class="num">★</span>Fiszki, ściągawka, test</a>
+  <a href="#zrodla"><span class="num">i</span>Źródła i poziomy CKE</a>
+</nav>
+<div class="scrim" id="scrim"></div>
+
+<main id="tresc">
+<!-- ============================================================= START -->
+<section class="hero" id="start">
+  <div class="wrap">
+    <p><span class="lvl lvl-p">PODSTAWA</span> <span class="lvl lvl-r">ROZSZERZENIE</span></p>
+    <h1>Trygonometria:<br>zrozum, zanim zapamiętasz</h1>
+    <p class="lead">Osiem rozdziałów od trójkąta prostokątnego do twierdzenia sinusów. Każdy wzór wyprowadzamy, pokazujemy na rysunku i sprawdzamy w interaktywnych ćwiczeniach.</p>
+    <div class="cta">
+      <a class="btn primary" href="#rozdzial-1">Zacznij od rozdziału 1</a>
+      <a class="btn" href="#powtorka">Ściągawka i test</a>
+    </div>
+    <div class="legend" aria-label="Legenda oznaczeń poziomu">
+      <span><span class="lvl lvl-p">PODSTAWA</span> wymagane na maturze z matematyki na poziomie podstawowym</span>
+      <span><span class="lvl lvl-r">ROZSZERZENIE</span> wymagane dopiero na poziomie rozszerzonym</span>
+      <span><span class="lvl lvl-x">UZUPEŁNIENIE</span> nie ma w wymaganiach CKE, ale ułatwia zrozumienie</span>
+    </div>
+    <div class="how">
+      <div><b>1. Obejrzyj</b>Krótki film w rozdziale pokazuje ideę. Możesz go zwolnić (0,75×) i zatrzymać.</div>
+      <div><b>2. Pobaw się</b>Suwaki i przeciągane punkty pokazują, co się zmienia, a co zostaje stałe.</div>
+      <div><b>3. Policz</b>Przykłady od prostych do trudnych, rozwiązania krok po kroku i podpowiedzi.</div>
+      <div><b>4. Sprawdź się</b>Quizy pytają o rozumienie, a każda odpowiedź ma wyjaśnienie.</div>
+    </div>
+    <p class="wnote">Użyj przełącznika „Podstawa / Rozszerzenie” u góry, aby pokazać tylko to, czego potrzebujesz. Klasyfikacja poziomów opiera się na oficjalnych dokumentach CKE (zobacz <a href="#zrodla">Źródła</a>).</p>
+  </div>
+</section>
+
+<!-- ============================================================= ROZDZIAŁ 1 -->
+<section class="chapter" id="rozdzial-1" data-level="p">
+<div class="wrap">
+  <div class="chapter-head"><div class="big">1</div><div>
+    <h2>Funkcje trygonometryczne w trójkącie prostokątnym</h2>
+    <div class="tags"><span class="lvl lvl-p">PODSTAWA</span><span class="lvl lvl-x" data-level="x">cotangens: UZUPEŁNIENIE</span></div></div></div>
+
+  <div class="goals"><h4>Po tym rozdziale potrafisz</h4><ul>
+    <li>nazwać boki trójkąta prostokątnego względem wybranego kąta ostrego,</li>
+    <li>zapisać sinus, cosinus i tangens jako stosunki długości boków,</li>
+    <li>wyjaśnić, dlaczego wartość funkcji zależy od kąta, a nie od wielkości trójkąta,</li>
+    <li>obliczać nieznane boki i kąty w trójkącie prostokątnym.</li></ul></div>
+
+  <h3>1.1 Skąd wziął się pomysł?</h3>
+  <p>Narysuj dwa trójkąty prostokątne z tym samym kątem ostrym $\alpha$: jeden mały, drugi duży. Mają równe kąty, więc są <b>podobne</b>. W trójkątach podobnych stosunki odpowiadających sobie boków są takie same. Zatem stosunek „przeciwległa do przeciwprostokątnej” zależy tylko od kąta $\alpha$. Tę liczbę nazywamy <b>sinusem</b> kąta $\alpha$.</p>
+  <div class="tip"><b class="t">Intuicja</b>Kąt ostry „zna kształt” trójkąta prostokątnego. Funkcje trygonometryczne zamieniają kąt na liczbę opisującą ten kształt.</div>
+
+  <h3>1.2 Nazwy boków</h3>
+  <p>Przy kącie $\alpha$ mamy trzy boki: <span class="c-hyp"><b>przeciwprostokątną</b> $c$</span> (naprzeciw kąta prostego, najdłuższą), <span class="c-sin"><b>przyprostokątną przeciwległą</b> $a$</span> (naprzeciw $\alpha$) oraz <span class="c-cos"><b>przyprostokątną przyległą</b> $b$</span> (dotyka kąta $\alpha$). Zmieniasz kąt, na który patrzysz, i boki „przeciwległy” i „przyległy” zamieniają się rolami.</p>
+  <div class="formula"><div class="cap"><span>Definicje</span><span class="lvl lvl-p">PODSTAWA</span></div>
+    $$\sin\alpha=\frac{a}{c}\qquad\cos\alpha=\frac{b}{c}\qquad\operatorname{tg}\alpha=\frac{a}{b}$$</div>
+
+  <figure class="video-card" data-level="p">
+    <div class="vh"><b>Film 1: funkcje w trójkącie prostokątnym</b><span class="speed" role="group" aria-label="Prędkość odtwarzania"></span></div>
+    <video controls playsinline preload="metadata" poster="img/Scena01_TrojkatProstokatny.jpg" width="1920" height="1080"><source src="video/Scena01_TrojkatProstokatny.mp4" type="video/mp4"><a href="video/Scena01_TrojkatProstokatny.mp4">Pobierz film</a></video>
+    <figcaption class="vf">Film oznacza boki kolorami, wprowadza cztery stosunki i na końcu pokazuje trójkąt podobny. Zwróć uwagę na ostatnią scenę: mały i duży trójkąt dają te same ilorazy.</figcaption>
+  </figure>
+
+  <div class="widget" data-level="p"><header><span class="kind">Interaktywne</span><h3>Trójkąt prostokątny: zmieniaj kąt i boki</h3></header>
+    <div class="body" data-widget="triangle"></div></div>
+
+  <h3>1.3 Przykłady</h3>
+  <div class="card"><h4>Przykład 1 · ★ · <span class="lvl lvl-p">PODSTAWA</span></h4>
+    <p>Trójkąt o bokach $3,4,5$. Kąt $\alpha$ leży naprzeciw boku $3$. Oblicz $\sin\alpha$, $\cos\alpha$, $\operatorname{tg}\alpha$.</p>
+    <p>Przeciwprostokątna to najdłuższy bok: $c=5$. Przeciwległa: $a=3$, przyległa: $b=4$. Sprawdzamy: $3^2+4^2=25=5^2$ ✓.</p>
+    $$\sin\alpha=\frac35,\qquad\cos\alpha=\frac45,\qquad\operatorname{tg}\alpha=\frac34.$$</div>
+  <div class="card"><h4>Przykład 2 · ★★ · <span class="lvl lvl-p">PODSTAWA</span></h4>
+    <p>Kąt ostry $\alpha$ ma $\sin\alpha=\frac{5}{13}$. Znajdź $\cos\alpha$ i $\operatorname{tg}\alpha$.</p>
+    <p><b>Pomysł:</b> skoro wartość zależy tylko od kąta, wystarczy dowolny trójkąt z $a=5$, $c=13$. Brakuje przyległej: $b=\sqrt{13^2-5^2}=\sqrt{144}=12$.</p>
+    $$\cos\alpha=\frac{12}{13},\qquad\operatorname{tg}\alpha=\frac{5}{12}.$$</div>
+  <div class="card"><h4>Przykład 3 · ★★ · <span class="lvl lvl-p">PODSTAWA</span></h4>
+    <p>Przeciwprostokątna ma długość $10$, a kąt $\alpha=30^\circ$. Oblicz długości przyprostokątnych.</p>
+    <p>Z definicji $\sin\alpha=\frac{a}{c}$, więc $a=c\sin\alpha=10\cdot\frac12=5$. Podobnie $b=c\cos\alpha=10\cdot\frac{\sqrt3}{2}=5\sqrt3$. Kontrola: $5^2+(5\sqrt3)^2=25+75=100=10^2$ ✓.</p></div>
+
+  <div class="warn errors"><b class="t">Typowe błędy</b><ul>
+    <li>Pomylenie boku przyległego z przeciwległym. Zawsze najpierw wskaż kąt $\alpha$ na rysunku.</li>
+    <li>Użycie przyprostokątnej zamiast przeciwprostokątnej w mianowniku sinusa i cosinusa. Skoro $c$ jest najdłuższe, $\sin\alpha<1$ i $\cos\alpha<1$ dla kąta ostrego.</li>
+    <li>Kalkulator ustawiony na radiany (RAD) zamiast stopni (DEG). Wynik $\sin30^\circ$ powinien wynosić $0{,}5$.</li></ul></div>
+
+  <div class="card" data-level="x"><h4>Uzupełnienie · <span class="lvl lvl-x">UZUPEŁNIENIE</span></h4>
+    <p><b>Cotangens</b> to odwrotność tangensa: $\operatorname{ctg}\alpha=\frac{b}{a}=\frac{1}{\operatorname{tg}\alpha}$. Kąty ostre trójkąta prostokątnego uzupełniają się do $90^\circ$, więc przeciwległa dla $\alpha$ jest przyległą dla $90^\circ-\alpha$. Stąd $\sin\alpha=\cos(90^\circ-\alpha)$. Cotangens ani ta równość nie występują w wymaganiach CKE na maturze, ale pojawiają się w wielu podręcznikach.</p></div>
+
+  <div class="practice"><h3>Sprawdź się: quiz</h3><div data-quiz data-chapter="1"></div></div>
+  <div class="practice"><h3>Zadania z rozwiązaniami</h3><p class="wnote">Najpierw spróbuj sam. Potem użyj podpowiedzi, a na końcu rozwiązania krok po kroku.</p><div data-tasks data-chapter="1"></div></div>
+
+  <div class="summary"><h3>Podsumowanie rozdziału 1</h3><ul>
+    <li>Sinus = przeciwległa / przeciwprostokątna, cosinus = przyległa / przeciwprostokątna, tangens = przeciwległa / przyległa.</li>
+    <li>Wartość zależy od kąta, bo trójkąty o tych samych kątach są podobne.</li>
+    <li>Znając jedną funkcję kąta ostrego, narysuj trójkąt i wyznacz pozostałe z twierdzenia Pitagorasa.</li></ul></div>
+</div></section>
+
+<!-- ============================================================= ROZDZIAŁ 2 -->
+<section class="chapter" id="rozdzial-2" data-level="p">
+<div class="wrap">
+  <div class="chapter-head"><div class="big">2</div><div>
+    <h2>Wartości funkcji dla kątów 0°, 30°, 45°, 60°, 90°</h2>
+    <div class="tags"><span class="lvl lvl-p">PODSTAWA</span></div></div></div>
+  <div class="goals"><h4>Po tym rozdziale potrafisz</h4><ul>
+    <li>wyprowadzić wartości dla $30^\circ,45^\circ,60^\circ$ z kwadratu i trójkąta równobocznego,</li>
+    <li>odtworzyć całą tabelę bez uczenia się jej na pamięć,</li>
+    <li>wyjaśnić, skąd biorą się wartości dla $0^\circ$ i $90^\circ$ oraz dlaczego $\operatorname{tg}90^\circ$ nie istnieje.</li></ul></div>
+
+  <h3>2.1 Kąt 45°: połowa kwadratu</h3>
+  <p>Kwadrat o boku $1$ ma przekątną $d=\sqrt{1^2+1^2}=\sqrt2$. Przekątna dzieli kąt prosty na dwa kąty po $45^\circ$. Trójkąt prostokątny ma więc przyprostokątne $1,1$ i przeciwprostokątną $\sqrt2$.</p>
+  $$\sin45^\circ=\frac{1}{\sqrt2}=\frac{\sqrt2}{2},\qquad\cos45^\circ=\frac{\sqrt2}{2},\qquad\operatorname{tg}45^\circ=\frac11=1.$$
+  <p class="wnote">Usunięcie niewymierności z mianownika: $\frac{1}{\sqrt2}=\frac{1\cdot\sqrt2}{\sqrt2\cdot\sqrt2}=\frac{\sqrt2}{2}$.</p>
+
+  <h3>2.2 Kąty 30° i 60°: połowa trójkąta równobocznego</h3>
+  <p>Weź trójkąt równoboczny o boku $2$ i poprowadź wysokość. Dzieli ona go na dwa jednakowe trójkąty o kątach $30^\circ,60^\circ,90^\circ$. Podstawa ma długość $1$ (połowa boku), przeciwprostokątna $2$, a wysokość $h=\sqrt{2^2-1^2}=\sqrt3$.</p>
+  $$\sin30^\circ=\frac12,\quad\cos30^\circ=\frac{\sqrt3}{2},\quad\operatorname{tg}30^\circ=\frac{1}{\sqrt3}=\frac{\sqrt3}{3}$$
+  $$\sin60^\circ=\frac{\sqrt3}{2},\quad\cos60^\circ=\frac12,\quad\operatorname{tg}60^\circ=\sqrt3$$
+
+  <figure class="video-card" data-level="p">
+    <div class="vh"><b>Film 2: wartości dla 0°, 30°, 45°, 60°, 90°</b><span class="speed" role="group" aria-label="Prędkość odtwarzania"></span></div>
+    <video controls playsinline preload="metadata" poster="img/Scena02_WartosciSzczegolne.jpg" width="1920" height="1080"><source src="video/Scena02_WartosciSzczegolne.mp4" type="video/mp4"><a href="video/Scena02_WartosciSzczegolne.mp4">Pobierz film</a></video>
+    <figcaption class="vf">Film buduje kwadrat i trójkąt równoboczny, wylicza wartości i kończy kompletną tabelą. Zatrzymaj film przed tabelą i spróbuj ją uzupełnić samodzielnie.</figcaption>
+  </figure>
+
+  <h3>2.3 Tabela, którą możesz odtworzyć</h3>
+  <div class="widget" data-level="p"><header><span class="kind">Interaktywne</span><h3>Tabela wartości: ukryj i sprawdź się</h3></header>
+    <div class="body" data-widget="special"></div></div>
+  <div class="note"><b class="t">Dlaczego 0° i 90°?</b>Dla $0^\circ$ i $90^\circ$ trójkąt prostokątny „zapada się”. Wartości odczytujemy z okręgu jednostkowego (rozdział 3): punkt dla $0^\circ$ to $(1,0)$, więc $\sin0^\circ=0$ i $\cos0^\circ=1$. Punkt dla $90^\circ$ to $(0,1)$, więc $\sin90^\circ=1$ i $\cos90^\circ=0$. Wtedy $\operatorname{tg}90^\circ=\frac{1}{0}$ nie istnieje.</div>
+
+  <h3>2.4 Przykłady</h3>
+  <div class="card"><h4>Przykład 1 · ★ · <span class="lvl lvl-p">PODSTAWA</span></h4>
+    <p>Oblicz $2\sin30^\circ\cdot\cos30^\circ$.</p>
+    $$2\cdot\frac12\cdot\frac{\sqrt3}{2}=\frac{\sqrt3}{2}.$$<p class="wnote">To akurat $\sin60^\circ$. W rozdziale 6 zobaczysz, że to nie przypadek.</p></div>
+  <div class="card"><h4>Przykład 2 · ★★ · <span class="lvl lvl-p">PODSTAWA</span></h4>
+    <p>Oblicz $\dfrac{\sin60^\circ-\cos45^\circ}{\operatorname{tg}45^\circ}$.</p>
+    $$\frac{\frac{\sqrt3}{2}-\frac{\sqrt2}{2}}{1}=\frac{\sqrt3-\sqrt2}{2}.$$</div>
+
+  <div class="warn errors"><b class="t">Typowe błędy</b><ul>
+    <li>Mylenie $\sin30^\circ=\frac12$ z $\sin60^\circ=\frac{\sqrt3}{2}$. Kontrola: im większy kąt ostry, tym większy sinus ($\frac12<\frac{\sqrt2}{2}<\frac{\sqrt3}{2}$).</li>
+    <li>Przekonanie, że $\sin30^\circ+\sin60^\circ=\sin90^\circ$. Funkcja trygonometryczna nie jest „liniowa”: $\frac12+\frac{\sqrt3}{2}\approx1{,}37\ne1$.</li>
+    <li>Zapisanie $\operatorname{tg}90^\circ=\infty$ lub $0$. Prawidłowo: tangens nie istnieje.</li></ul></div>
+
+  <div class="practice"><h3>Sprawdź się: quiz</h3><div data-quiz data-chapter="2"></div></div>
+  <div class="practice"><h3>Zadania z rozwiązaniami</h3><div data-tasks data-chapter="2"></div></div>
+  <div class="summary"><h3>Podsumowanie rozdziału 2</h3><ul>
+    <li>Sinus: $\frac{\sqrt0}{2},\frac{\sqrt1}{2},\frac{\sqrt2}{2},\frac{\sqrt3}{2},\frac{\sqrt4}{2}$ dla $0^\circ,30^\circ,45^\circ,60^\circ,90^\circ$. Cosinus: ta sama lista od końca.</li>
+    <li>Tangens to iloraz sinusa przez cosinus: $0,\ \frac{\sqrt3}{3},\ 1,\ \sqrt3$ i brak dla $90^\circ$.</li></ul></div>
+</div></section>
+
+<!-- ============================================================= ROZDZIAŁ 3 -->
+<section class="chapter" id="rozdzial-3" data-level="mix">
+<div class="wrap">
+  <div class="chapter-head"><div class="big">3</div><div>
+    <h2>Okrąg jednostkowy, kąty w radianach i znaki funkcji</h2>
+    <div class="tags"><span class="lvl lvl-p">PODSTAWA: kąty 0°–180°</span><span class="lvl lvl-r" data-level="r">ROZSZERZENIE: radiany, kąty &gt; 180°</span></div></div></div>
+  <div class="goals"><h4>Po tym rozdziale potrafisz</h4><ul>
+    <li>odczytać $\sin\alpha$ i $\cos\alpha$ jako współrzędne punktu na okręgu o promieniu $1$,</li>
+    <li>wyznaczać funkcje kątów rozwartych ($90^\circ<\alpha<180^\circ$),</li>
+    <li data-level="r">zamieniać stopnie na radiany i odwrotnie,</li>
+    <li data-level="r">określać znaki funkcji w każdej ćwiartce.</li></ul></div>
+
+  <h3>3.1 Rozszerzamy definicję poza trójkąt</h3>
+  <p>W trójkącie prostokątnym kąt jest ostry. Co zrobić z kątem $120^\circ$? Umieszczamy w układzie współrzędnych okrąg o środku $O(0,0)$ i promieniu $1$. Obracamy promień o kąt $\alpha$ od dodatniej półosi $X$ (przeciwnie do ruchu wskazówek zegara). Powstaje punkt $P$.</p>
+  <div class="formula"><div class="cap"><span>Definicja na okręgu jednostkowym</span><span class="lvl lvl-p">PODSTAWA</span></div>
+    $$P=(\cos\alpha,\ \sin\alpha),\qquad\operatorname{tg}\alpha=\frac{\sin\alpha}{\cos\alpha}\ (\cos\alpha\neq0)$$</div>
+  <p><b>Dlaczego to jest zgodne z trójkątem?</b> Dla kąta ostrego rzut punktu $P$ na oś $X$ tworzy trójkąt prostokątny o przeciwprostokątnej $1$. Przyległa ma długość $x$, przeciwległa $y$, więc $\cos\alpha=\frac{x}{1}=x$ i $\sin\alpha=\frac{y}{1}=y$. Dla innych kątów po prostu <i>przyjmujemy</i> $x$ i $y$ jako definicje.</p>
+
+  <figure class="video-card" data-level="mix">
+    <div class="vh"><b>Film 3: okrąg jednostkowy, radiany i znaki funkcji</b><span class="speed" role="group" aria-label="Prędkość odtwarzania"></span></div>
+    <video controls playsinline preload="metadata" poster="img/Scena03_OkragJednostkowy.jpg" width="1920" height="1080"><source src="video/Scena03_OkragJednostkowy.mp4" type="video/mp4"><a href="video/Scena03_OkragJednostkowy.mp4">Pobierz film</a></video>
+    <figcaption class="vf">Film pokazuje obrót punktu po okręgu z licznikami $\alpha$, $\cos\alpha$, $\sin\alpha$, następnie ćwiartki, radiany i tabelę znaków. Część o radianach i ćwiartkach III–IV to <span class="lvl lvl-r">ROZSZERZENIE</span>.</figcaption>
+  </figure>
+
+  <div class="widget" data-level="mix"><header><span class="kind">Interaktywne</span><h3>Okrąg jednostkowy: przeciągnij punkt</h3></header>
+    <div class="body" data-widget="circle"></div></div>
+
+  <h3>3.2 Kąty rozwarte <span class="lvl lvl-p">PODSTAWA</span></h3>
+  <p>Kąt $180^\circ-\alpha$ daje punkt będący odbiciem punktu $\alpha$ względem osi $Y$. Odbicie zmienia znak współrzędnej $x$, a $y$ zostawia:</p>
+  $$\sin(180^\circ-\alpha)=\sin\alpha,\qquad\cos(180^\circ-\alpha)=-\cos\alpha,\qquad\operatorname{tg}(180^\circ-\alpha)=-\operatorname{tg}\alpha.$$
+  <div class="card"><h4>Przykład · ★★ · <span class="lvl lvl-p">PODSTAWA</span></h4>
+    <p>Oblicz $\sin120^\circ$, $\cos120^\circ$, $\operatorname{tg}120^\circ$.</p>
+    <p>$120^\circ=180^\circ-60^\circ$, więc $\sin120^\circ=\sin60^\circ=\frac{\sqrt3}{2}$, $\cos120^\circ=-\cos60^\circ=-\frac12$, $\operatorname{tg}120^\circ=\frac{\sqrt3/2}{-1/2}=-\sqrt3$.</p></div>
+
+  <div data-level="r">
+  <h3>3.3 Radiany <span class="lvl lvl-r">ROZSZERZENIE</span></h3>
+  <p>Kąt $\alpha$ można mierzyć <b>długością łuku</b> wycinanego na okręgu o promieniu $1$. Tak zdefiniowana miara to <b>radian</b>. Obwód okręgu jednostkowego wynosi $2\pi$, więc kąt pełny to $2\pi$ radianów, a kąt półpełny to $\pi$.</p>
+  <div class="formula"><div class="cap"><span>Zamiana jednostek</span><span class="lvl lvl-r">ROZSZERZENIE</span></div>
+    $$\alpha_{\text{rad}}=\frac{\alpha^\circ}{180^\circ}\cdot\pi,\qquad\alpha^\circ=\frac{\alpha_{\text{rad}}}{\pi}\cdot180^\circ$$</div>
+  <div class="table-wrap"><table><thead><tr><th>stopnie</th><th>$30^\circ$</th><th>$45^\circ$</th><th>$60^\circ$</th><th>$90^\circ$</th><th>$120^\circ$</th><th>$135^\circ$</th><th>$150^\circ$</th><th>$180^\circ$</th><th>$270^\circ$</th><th>$360^\circ$</th></tr></thead>
+    <tbody><tr><th>radiany</th><td>$\frac{\pi}{6}$</td><td>$\frac{\pi}{4}$</td><td>$\frac{\pi}{3}$</td><td>$\frac{\pi}{2}$</td><td>$\frac{2\pi}{3}$</td><td>$\frac{3\pi}{4}$</td><td>$\frac{5\pi}{6}$</td><td>$\pi$</td><td>$\frac{3\pi}{2}$</td><td>$2\pi$</td></tr></tbody></table></div>
+  <div class="widget"><header><span class="kind">Interaktywne</span><h3>Konwerter stopnie ⇄ radiany</h3></header><div class="body" data-widget="converter"></div></div>
+  <div class="note"><b class="t">Uwaga</b>$1\ \text{rad}\approx57{,}3^\circ$. Zapis „$\sin2$” bez symbolu stopnia oznacza sinus kąta $2$ <i>radianów</i> (ok. $114{,}6^\circ$), a nie $2^\circ$.</div>
+
+  <h3>3.4 Znaki funkcji w ćwiartkach <span class="lvl lvl-r">ROZSZERZENIE</span></h3>
+  <p>Znak $\cos\alpha$ to znak współrzędnej $x$, a znak $\sin\alpha$ to znak współrzędnej $y$. Tangens jest ilorazem, więc jest dodatni, gdy $x$ i $y$ mają ten sam znak.</p>
+  <div class="table-wrap"><table><thead><tr><th>ćwiartka</th><th>kąt</th><th>$\sin$</th><th>$\cos$</th><th>$\operatorname{tg}$</th></tr></thead><tbody>
+    <tr><th>I</th><td>$0^\circ<\alpha<90^\circ$</td><td>+</td><td>+</td><td>+</td></tr>
+    <tr><th>II</th><td>$90^\circ<\alpha<180^\circ$</td><td>+</td><td>−</td><td>−</td></tr>
+    <tr><th>III</th><td>$180^\circ<\alpha<270^\circ$</td><td>−</td><td>−</td><td>+</td></tr>
+    <tr><th>IV</th><td>$270^\circ<\alpha<360^\circ$</td><td>−</td><td>+</td><td>−</td></tr></tbody></table></div>
+  <p class="wnote">Skrót do zapamiętania: w I ćwiartce wszystkie funkcje są dodatnie, w II tylko sinus, w III tylko tangens, w IV tylko cosinus. Wiersze I i II mieszczą się w zakresie podstawowym ($0^\circ$–$180^\circ$). Ćwiartki III i IV to rozszerzenie.</p>
+  <p>Funkcje powtarzają się po pełnym obrocie: $\sin(\alpha+360^\circ)=\sin\alpha$, $\cos(\alpha+360^\circ)=\cos\alpha$.</p>
+  <div class="card"><h4>Przykład · ★★ · <span class="lvl lvl-r">ROZSZERZENIE</span></h4>
+    <p>Wyznacz znaki $\sin\frac{5\pi}{4}$, $\cos\frac{5\pi}{4}$, $\operatorname{tg}\frac{5\pi}{4}$.</p>
+    <p>$\frac{5\pi}{4}=225^\circ$ leży w III ćwiartce: sinus ujemny, cosinus ujemny, tangens dodatni. Dokładnie: $\sin225^\circ=-\frac{\sqrt2}{2}$, $\cos225^\circ=-\frac{\sqrt2}{2}$, $\operatorname{tg}225^\circ=1$.</p></div>
+  </div>
+
+  <div class="warn errors"><b class="t">Typowe błędy</b><ul>
+    <li>Uznanie, że $\sin\alpha$ zawsze jest dodatni. W III i IV ćwiartce jest ujemny.</li>
+    <li data-level="r">Zapisanie $\pi=90^\circ$ zamiast $180^\circ$. Kontrola: $\frac{\pi}{2}=90^\circ$.</li>
+    <li>Mylenie współrzędnych: $\cos\alpha$ to $x$ (poziomo), $\sin\alpha$ to $y$ (pionowo).</li></ul></div>
+
+  <div class="practice"><h3>Sprawdź się: quiz</h3><div data-quiz data-chapter="3"></div></div>
+  <div class="practice"><h3>Zadania z rozwiązaniami</h3><div data-tasks data-chapter="3"></div></div>
+  <div class="summary"><h3>Podsumowanie rozdziału 3</h3><ul>
+    <li>Punkt na okręgu jednostkowym to $(\cos\alpha,\sin\alpha)$. To rozszerza definicję na dowolny kąt.</li>
+    <li>Dla kątów rozwartych: $\sin(180^\circ-\alpha)=\sin\alpha$, $\cos(180^\circ-\alpha)=-\cos\alpha$.</li>
+    <li data-level="r">Radian to długość łuku na okręgu jednostkowym: $180^\circ=\pi$. Znaki funkcji zależą od ćwiartki.</li></ul></div>
+</div></section>
+
+<!-- ============================================================= ROZDZIAŁ 4 -->
+<section class="chapter" id="rozdzial-4" data-level="r">
+<div class="wrap">
+  <div class="chapter-head"><div class="big">4</div><div>
+    <h2>Wykresy sinusa, cosinusa, tangensa i cotangensa</h2>
+    <div class="tags"><span class="lvl lvl-r">ROZSZERZENIE</span><span class="lvl lvl-x">cotangens: UZUPEŁNIENIE</span></div></div></div>
+  <div class="goals"><h4>Po tym rozdziale potrafisz</h4><ul>
+    <li>wyjaśnić, jak wykres $y=\sin x$ powstaje z okręgu jednostkowego,</li>
+    <li>podać dziedzinę, zbiór wartości, okres, parzystość i miejsca zerowe każdej funkcji,</li>
+    <li>przewidzieć wpływ parametrów $a,b,c,d$ we wzorze $y=a\cdot f(b(x-c))+d$.</li></ul></div>
+
+  <h3>4.1 Wykres z okręgu</h3>
+  <p>Dla każdego kąta $x$ (w radianach) bierzemy wysokość punktu na okręgu jednostkowym, czyli $\sin x$, i przenosimy ją nad punkt $x$ na osi poziomej. Gdy punkt krąży po okręgu, wysokość rośnie od $0$ do $1$, wraca do $0$, spada do $-1$ i znów do $0$. Powstaje fala o okresie $2\pi$.</p>
+  <figure class="video-card" data-level="r">
+    <div class="vh"><b>Film 4: powstawanie wykresów</b><span class="speed" role="group" aria-label="Prędkość odtwarzania"></span></div>
+    <video controls playsinline preload="metadata" poster="img/Scena04_Wykresy.jpg" width="1920" height="1080"><source src="video/Scena04_Wykresy.mp4" type="video/mp4"><a href="video/Scena04_Wykresy.mp4">Pobierz film</a></video>
+    <figcaption class="vf">Najpierw sinus i cosinus z okręgu, potem tangens jako długość odcinka na stycznej $x=1$, na końcu cotangens z asymptotami w punktach $k\pi$.</figcaption>
+  </figure>
+  <p><b>Tangens z okręgu.</b> Poprowadź styczną do okręgu w punkcie $(1,0)$. Promień przedłużony do tej stycznej wyznacza odcinek o długości $\operatorname{tg}x$ (podobne trójkąty: $\frac{\operatorname{tg}x}{1}=\frac{\sin x}{\cos x}$). Gdy $x\to\frac{\pi}{2}$, promień staje się równoległy do stycznej i wartość „ucieka” do nieskończoności: powstaje asymptota pionowa.</p>
+
+  <h3>4.2 Własności</h3>
+  <div class="table-wrap text-left"><table><thead><tr><th></th><th>$y=\sin x$</th><th>$y=\cos x$</th><th>$y=\operatorname{tg}x$</th><th data-level="x">$y=\operatorname{ctg}x$ <span class="lvl lvl-x">U</span></th></tr></thead><tbody>
+    <tr><th>dziedzina</th><td>$\mathbb R$</td><td>$\mathbb R$</td><td>$\mathbb R\setminus\left\{\frac{\pi}{2}+k\pi\right\}$</td><td data-level="x">$\mathbb R\setminus\{k\pi\}$</td></tr>
+    <tr><th>zbiór wartości</th><td>$\langle-1,1\rangle$</td><td>$\langle-1,1\rangle$</td><td>$\mathbb R$</td><td data-level="x">$\mathbb R$</td></tr>
+    <tr><th>okres podstawowy</th><td>$2\pi$</td><td>$2\pi$</td><td>$\pi$</td><td data-level="x">$\pi$</td></tr>
+    <tr><th>parzystość</th><td>nieparzysta</td><td>parzysta</td><td>nieparzysta</td><td data-level="x">nieparzysta</td></tr>
+    <tr><th>miejsca zerowe</th><td>$k\pi$</td><td>$\frac{\pi}{2}+k\pi$</td><td>$k\pi$</td><td data-level="x">$\frac{\pi}{2}+k\pi$</td></tr>
+    <tr><th>rośnie w</th><td>$\left\langle-\frac{\pi}{2}+2k\pi,\frac{\pi}{2}+2k\pi\right\rangle$</td><td>$\langle\pi+2k\pi,2\pi+2k\pi\rangle$</td><td>w każdym przedziale $\left(-\frac{\pi}{2}+k\pi,\frac{\pi}{2}+k\pi\right)$</td><td data-level="x">nigdy</td></tr>
+    <tr><th>maleje w</th><td>$\left\langle\frac{\pi}{2}+2k\pi,\frac{3\pi}{2}+2k\pi\right\rangle$</td><td>$\langle2k\pi,\pi+2k\pi\rangle$</td><td>nigdy</td><td data-level="x">w każdym przedziale $(k\pi,\pi+k\pi)$</td></tr>
+    <tr><th>wartość największa / najmniejsza</th><td>$1$ dla $\frac{\pi}{2}+2k\pi$ / $-1$ dla $-\frac{\pi}{2}+2k\pi$</td><td>$1$ dla $2k\pi$ / $-1$ dla $\pi+2k\pi$</td><td>brak</td><td data-level="x">brak</td></tr></tbody></table></div>
+  <p class="wnote">Wszędzie $k\in\mathbb Z$. Tangens jest rosnący w każdym przedziale z osobna, ale nie na całej dziedzinie (np. $\operatorname{tg}\frac{\pi}{4}=1>\operatorname{tg}\frac{3\pi}{4}=-1$).</p>
+  <div class="tip"><b class="t">Dlaczego okres tangensa to π?</b>Punkt $x+\pi$ leży po przeciwnej stronie okręgu niż $x$, więc oba współrzędne zmieniają znak, a ich iloraz $\frac{\sin}{\cos}$ zostaje taki sam.</div>
+
+  <h3>4.3 Przekształcenia wykresu</h3>
+  <p>Funkcję $y=a\cdot f\big(b(x-c)\big)+d$ czytamy od środka: $c$ przesuwa wykres w poziomie (w prawo o $c$), $b$ zagęszcza go poziomo (okres $\frac{T}{|b|}$), $a$ rozciąga pionowo, a $d$ przesuwa w górę o $d$.</p>
+  <div class="widget"><header><span class="kind">Interaktywne</span><h3>Wykres funkcji trygonometrycznej z parametrami</h3></header><div class="body" data-widget="graph"></div></div>
+
+  <div class="card"><h4>Przykład 1 · ★★ · <span class="lvl lvl-r">ROZSZERZENIE</span></h4>
+    <p>Wyznacz okres i zbiór wartości funkcji $y=-2\cos\frac{x}{3}+1$.</p>
+    <p>Okres: $\frac{2\pi}{1/3}=6\pi$. Zbiór wartości: $\cos\frac{x}{3}\in\langle-1,1\rangle$, więc $-2\cos\frac x3\in\langle-2,2\rangle$ (minus tylko odbija wykres), a po dodaniu $1$: $\langle-1,3\rangle$.</p></div>
+
+  <div class="warn errors"><b class="t">Typowe błędy</b><ul>
+    <li>Okres $\sin2x$ to $\pi$, a nie $4\pi$: współczynnik $b$ zagęszcza wykres, więc okres się skraca.</li>
+    <li>Narysowanie tangensa jako ciągłej krzywej „przez” asymptotę. Przy $x=\frac{\pi}{2}+k\pi$ funkcja nie istnieje.</li>
+    <li>Zła strona przesunięcia: $\sin\left(x-\frac{\pi}{2}\right)$ przesuwa wykres w <b>prawo</b>.</li></ul></div>
+
+  <div class="practice"><h3>Sprawdź się: quiz</h3><div data-quiz data-chapter="4"></div></div>
+  <div class="practice"><h3>Zadania z rozwiązaniami</h3><div data-tasks data-chapter="4"></div></div>
+  <div class="summary"><h3>Podsumowanie rozdziału 4</h3><ul>
+    <li>Sinus i cosinus: okres $2\pi$, wartości z $\langle-1,1\rangle$. Tangens: okres $\pi$, asymptoty w $\frac{\pi}{2}+k\pi$.</li>
+    <li>$\sin$ i $\operatorname{tg}$ są nieparzyste, $\cos$ jest parzysty. Wykres cosinusa to wykres sinusa przesunięty o $\frac{\pi}{2}$ w lewo.</li>
+    <li>W $y=a\,f(b(x-c))+d$ okres wynosi $\frac{T}{|b|}$.</li></ul></div>
+</div></section>
+
+<!-- ============================================================= ROZDZIAŁ 5 -->
+<section class="chapter" id="rozdzial-5" data-level="mix">
+<div class="wrap">
+  <div class="chapter-head"><div class="big">5</div><div>
+    <h2>Tożsamości trygonometryczne i wzory redukcyjne</h2>
+    <div class="tags"><span class="lvl lvl-p">PODSTAWA: jedynka, tg = sin/cos</span><span class="lvl lvl-r" data-level="r">ROZSZERZENIE: wzory redukcyjne</span></div></div></div>
+  <div class="goals"><h4>Po tym rozdziale potrafisz</h4><ul>
+    <li>udowodnić jedynkę trygonometryczną z twierdzenia Pitagorasa,</li>
+    <li>wyznaczyć pozostałe funkcje, znając jedną z nich i ćwiartkę kąta,</li>
+    <li>dowodzić prostych tożsamości,</li>
+    <li data-level="r">sprowadzać dowolny kąt do kąta ostrego wzorami redukcyjnymi.</li></ul></div>
+
+  <h3>5.1 Jedynka trygonometryczna</h3>
+  <p>Punkt $P=(\cos\alpha,\sin\alpha)$ leży na okręgu o promieniu $1$. Rzut na oś $X$ tworzy trójkąt prostokątny o przyprostokątnych $|\cos\alpha|$ i $|\sin\alpha|$ oraz przeciwprostokątnej $1$. Z twierdzenia Pitagorasa:</p>
+  <div class="formula"><div class="cap"><span>Jedynka trygonometryczna</span><span class="lvl lvl-p">PODSTAWA</span></div>
+    $$\sin^2\alpha+\cos^2\alpha=1,\qquad\operatorname{tg}\alpha=\frac{\sin\alpha}{\cos\alpha}\ (\cos\alpha\ne0)$$</div>
+  <p>Zapis $\sin^2\alpha$ oznacza $(\sin\alpha)^2$. Wzór obowiązuje dla każdego kąta, także rozwartego, a nawet większego od $180^\circ$, bo opisuje współrzędne punktu na okręgu.</p>
+
+  <figure class="video-card" data-level="mix">
+    <div class="vh"><b>Film 5: tożsamości i wzory redukcyjne</b><span class="speed" role="group" aria-label="Prędkość odtwarzania"></span></div>
+    <video controls playsinline preload="metadata" poster="img/Scena05_Tozsamosci.jpg" width="1920" height="1080"><source src="video/Scena05_Tozsamosci.mp4" type="video/mp4"><a href="video/Scena05_Tozsamosci.mp4">Pobierz film</a></video>
+    <figcaption class="vf">Pierwsza część filmu (jedynka, tangens, wzory pochodne) to materiał podstawowy i uzupełniający. Druga część (symetrie okręgu i tabela wzorów redukcyjnych) to <span class="lvl lvl-r">ROZSZERZENIE</span>.</figcaption>
+  </figure>
+
+  <div class="widget" data-level="p"><header><span class="kind">Interaktywne</span><h3>Sprawdź tożsamości dla dowolnego kąta</h3></header><div class="body" data-widget="identity"></div></div>
+
+  <h3>5.2 Jak z jednej funkcji znaleźć pozostałe?</h3>
+  <div class="card"><h4>Przykład 1 · ★★ · <span class="lvl lvl-p">PODSTAWA</span></h4>
+    <p>Kąt $\alpha$ jest rozwarty i $\sin\alpha=\frac{5}{13}$. Oblicz $\cos\alpha$ i $\operatorname{tg}\alpha$.</p>
+    <p>$\cos^2\alpha=1-\frac{25}{169}=\frac{144}{169}$, więc $\cos\alpha=\pm\frac{12}{13}$. Kąt rozwarty leży w II ćwiartce, gdzie cosinus jest ujemny:</p>
+    $$\cos\alpha=-\frac{12}{13},\qquad\operatorname{tg}\alpha=\frac{5/13}{-12/13}=-\frac{5}{12}.$$</div>
+  <div class="card"><h4>Przykład 2 · ★★★ · <span class="lvl lvl-p">PODSTAWA</span> (dowód)</h4>
+    <p>Wykaż, że $\operatorname{tg}\alpha+\dfrac{\cos\alpha}{1+\sin\alpha}=\dfrac{1}{\cos\alpha}$ dla $\cos\alpha\neq0$ i $\sin\alpha\ne-1$.</p>
+    <p>Sprowadzamy lewą stronę do wspólnego mianownika $\cos\alpha(1+\sin\alpha)$:</p>
+    $$L=\frac{\sin\alpha(1+\sin\alpha)+\cos^2\alpha}{\cos\alpha(1+\sin\alpha)}=\frac{\sin\alpha+\sin^2\alpha+\cos^2\alpha}{\cos\alpha(1+\sin\alpha)}=\frac{\sin\alpha+1}{\cos\alpha(1+\sin\alpha)}=\frac{1}{\cos\alpha}=P.\ \blacksquare$$
+    <p class="wnote">Kluczowy krok: $\sin^2\alpha+\cos^2\alpha=1$. Przy dowodzeniu tożsamości przekształcaj jedną stronę (zwykle bardziej skomplikowaną), aż uzyskasz drugą.</p></div>
+  <div class="card" data-level="x"><h4>Uzupełnienie · <span class="lvl lvl-x">UZUPEŁNIENIE</span></h4>
+    <p>Dzieląc jedynkę przez $\cos^2\alpha$, dostajemy $\operatorname{tg}^2\alpha+1=\frac{1}{\cos^2\alpha}$. Wzór nie jest wymieniony w wymaganiach CKE, ale wynika bezpośrednio z jedynki i z definicji tangensa, więc możesz go wyprowadzić w każdej chwili.</p></div>
+
+  <div data-level="r">
+  <h3>5.3 Wzory redukcyjne <span class="lvl lvl-r">ROZSZERZENIE</span></h3>
+  <p>Punkty okręgu dla kątów $\pi-\alpha$, $\pi+\alpha$ i $2\pi-\alpha$ są odbiciami punktu $\alpha$ względem osi lub środka układu. Mają więc te same współrzędne co dla $\alpha$, tylko z innymi znakami. Stąd wzory redukcyjne.</p>
+  <div class="formula"><div class="cap"><span>Zasada</span><span class="lvl lvl-r">ROZSZERZENIE</span></div>
+    <ol style="margin:0"><li>Załóż, że $\alpha$ jest ostry, i ustal ćwiartkę kąta po lewej stronie.</li><li>Ustal znak funkcji wyjściowej w tej ćwiartce.</li><li>Jeśli w zapisie kąta jest $\frac{\pi}{2}$ lub $\frac{3\pi}{2}$, zamień funkcję na kofunkcję ($\sin\leftrightarrow\cos$, $\operatorname{tg}\leftrightarrow\operatorname{ctg}$). Przy $\pi$ i $2\pi$ funkcja zostaje.</li></ol></div>
+  <div class="table-wrap"><table><thead><tr><th>kąt</th><th>$\sin$</th><th>$\cos$</th><th>$\operatorname{tg}$</th></tr></thead><tbody>
+    <tr><th>$-\alpha$</th><td>$-\sin\alpha$</td><td>$\cos\alpha$</td><td>$-\operatorname{tg}\alpha$</td></tr>
+    <tr><th>$\frac{\pi}{2}-\alpha$</th><td>$\cos\alpha$</td><td>$\sin\alpha$</td><td>$\operatorname{ctg}\alpha$</td></tr>
+    <tr><th>$\frac{\pi}{2}+\alpha$</th><td>$\cos\alpha$</td><td>$-\sin\alpha$</td><td>$-\operatorname{ctg}\alpha$</td></tr>
+    <tr><th>$\pi-\alpha$</th><td>$\sin\alpha$</td><td>$-\cos\alpha$</td><td>$-\operatorname{tg}\alpha$</td></tr>
+    <tr><th>$\pi+\alpha$</th><td>$-\sin\alpha$</td><td>$-\cos\alpha$</td><td>$\operatorname{tg}\alpha$</td></tr>
+    <tr><th>$\frac{3\pi}{2}-\alpha$</th><td>$-\cos\alpha$</td><td>$-\sin\alpha$</td><td>$\operatorname{ctg}\alpha$</td></tr>
+    <tr><th>$\frac{3\pi}{2}+\alpha$</th><td>$-\cos\alpha$</td><td>$\sin\alpha$</td><td>$-\operatorname{ctg}\alpha$</td></tr>
+    <tr><th>$2\pi-\alpha$</th><td>$-\sin\alpha$</td><td>$\cos\alpha$</td><td>$-\operatorname{tg}\alpha$</td></tr></tbody></table></div>
+  <p class="wnote">W kolumnie tangensa pojawia się $\operatorname{ctg}$ (uzupełnienie). Gdybyś chciał uniknąć cotangensa, zapisz $\operatorname{tg}\left(\frac{\pi}{2}-\alpha\right)=\frac{\cos\alpha}{\sin\alpha}$.</p>
+  <div class="widget"><header><span class="kind">Interaktywne</span><h3>Kreator wzorów redukcyjnych</h3></header><div class="body" data-widget="reduction"></div></div>
+  <div class="card"><h4>Przykład · ★★ · <span class="lvl lvl-r">ROZSZERZENIE</span></h4>
+    <p>Oblicz $\sin\frac{7\pi}{6}$, $\cos300^\circ$ i $\operatorname{tg}\frac{3\pi}{4}$.</p>
+    <p>$\sin\frac{7\pi}{6}=\sin\left(\pi+\frac{\pi}{6}\right)=-\sin\frac{\pi}{6}=-\frac12$. $\cos300^\circ=\cos(360^\circ-60^\circ)=\cos60^\circ=\frac12$. $\operatorname{tg}\frac{3\pi}{4}=\operatorname{tg}\left(\pi-\frac{\pi}{4}\right)=-\operatorname{tg}\frac{\pi}{4}=-1$.</p></div>
+  </div>
+
+  <div class="warn errors"><b class="t">Typowe błędy</b><ul>
+    <li>Zapomnienie o znaku przy pierwiastkowaniu: $\cos\alpha=\pm\sqrt{1-\sin^2\alpha}$. Znak wybiera ćwiartka, nie rachunek.</li>
+    <li>Zapisanie $\sin^2\alpha+\cos^2\beta=1$ dla różnych kątów. Jedynka działa tylko dla <i>tego samego</i> kąta.</li>
+    <li data-level="r">Brak zmiany funkcji przy $\frac{\pi}{2}$: $\sin\left(\frac{\pi}{2}+\alpha\right)=\cos\alpha$, nie $\sin\alpha$.</li></ul></div>
+
+  <div class="practice"><h3>Sprawdź się: quiz</h3><div data-quiz data-chapter="5"></div></div>
+  <div class="practice"><h3>Zadania z rozwiązaniami</h3><div data-tasks data-chapter="5"></div></div>
+  <div class="summary"><h3>Podsumowanie rozdziału 5</h3><ul>
+    <li>$\sin^2\alpha+\cos^2\alpha=1$ to twierdzenie Pitagorasa w okręgu jednostkowym. Razem z $\operatorname{tg}\alpha=\frac{\sin\alpha}{\cos\alpha}$ pozwala wyznaczyć pozostałe funkcje.</li>
+    <li data-level="r">Wzory redukcyjne: znak z ćwiartki, a funkcja zmienia się tylko przy $\frac{\pi}{2}$ i $\frac{3\pi}{2}$.</li></ul></div>
+</div></section>
+
+<!-- ============================================================= ROZDZIAŁ 6 -->
+<section class="chapter" id="rozdzial-6" data-level="r">
+<div class="wrap">
+  <div class="chapter-head"><div class="big">6</div><div>
+    <h2>Wzory na sumę, różnicę i podwojony kąt</h2>
+    <div class="tags"><span class="lvl lvl-r">ROZSZERZENIE</span></div></div></div>
+  <div class="goals"><h4>Po tym rozdziale potrafisz</h4><ul>
+    <li>wyprowadzić $\cos(\alpha-\beta)$ z rozważań o odległości dwóch punktów na okręgu,</li>
+    <li>wyprowadzić pozostałe wzory z jednego,</li>
+    <li>stosować wzory do obliczania dokładnych wartości (np. $\sin75^\circ$) i upraszczania wyrażeń.</li></ul></div>
+
+  <h3>6.1 Skąd wzór na cos(α − β)?</h3>
+  <p>Na okręgu jednostkowym zaznaczmy punkty $A=(\cos\alpha,\sin\alpha)$ i $B=(\cos\beta,\sin\beta)$. Odległość $|AB|^2$ policzymy na dwa sposoby.</p>
+  <p><b>Sposób 1 (wzór na odległość punktów).</b></p>
+  $$|AB|^2=(\cos\alpha-\cos\beta)^2+(\sin\alpha-\sin\beta)^2=\underbrace{\cos^2\alpha+\sin^2\alpha}_{1}+\underbrace{\cos^2\beta+\sin^2\beta}_{1}-2\cos\alpha\cos\beta-2\sin\alpha\sin\beta$$
+  $$|AB|^2=2-2(\cos\alpha\cos\beta+\sin\alpha\sin\beta).$$
+  <p><b>Sposób 2 (obrót).</b> Obrót całego układu o kąt $-\beta$ nie zmienia odległości. Punkt $B$ trafia do $(1,0)$, a punkt $A$ do $(\cos(\alpha-\beta),\sin(\alpha-\beta))$. Zatem</p>
+  $$|AB|^2=(\cos(\alpha-\beta)-1)^2+\sin^2(\alpha-\beta)=2-2\cos(\alpha-\beta).$$
+  <p>Porównujemy oba wyniki i dzielimy przez $-2$:</p>
+  <div class="formula"><div class="cap"><span>Cosinus różnicy</span><span class="lvl lvl-r">ROZSZERZENIE</span></div>$$\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$$</div>
+
+  <figure class="video-card" data-level="r">
+    <div class="vh"><b>Film 6: suma, różnica i kąt podwojony</b><span class="speed" role="group" aria-label="Prędkość odtwarzania"></span></div>
+    <video controls playsinline preload="metadata" poster="img/Scena06_SumaRoznica.jpg" width="1920" height="1080"><source src="video/Scena06_SumaRoznica.mp4" type="video/mp4"><a href="video/Scena06_SumaRoznica.mp4">Pobierz film</a></video>
+    <figcaption class="vf">Film pokazuje oba sposoby liczenia $|AB|^2$ (z obrotem układu), wyprowadza kolejne wzory i kończy przykładem $\sin75^\circ$. To dość gęsty materiał: zatrzymuj film po każdym kroku.</figcaption>
+  </figure>
+
+  <h3>6.2 Pozostałe wzory</h3>
+  <ul>
+    <li>Podstawiamy $-\beta$ za $\beta$: $\cos(-\beta)=\cos\beta$, $\sin(-\beta)=-\sin\beta$, więc $\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$.</li>
+    <li>Sinus sumy: $\sin x=\cos\left(\frac{\pi}{2}-x\right)$, więc $\sin(\alpha+\beta)=\cos\left(\left(\frac{\pi}{2}-\alpha\right)-\beta\right)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$.</li>
+    <li>Tangens: dzielimy sinus przez cosinus i licznik z mianownikiem przez $\cos\alpha\cos\beta$.</li></ul>
+  <div class="formula"><div class="cap"><span>Suma i różnica kątów</span><span class="lvl lvl-r">ROZSZERZENIE</span></div>
+    $$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$$
+    $$\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$$
+    $$\operatorname{tg}(\alpha\pm\beta)=\frac{\operatorname{tg}\alpha\pm\operatorname{tg}\beta}{1\mp\operatorname{tg}\alpha\operatorname{tg}\beta}$$</div>
+  <p class="wnote">Wzór na tangens ma sens, gdy istnieją $\operatorname{tg}\alpha$, $\operatorname{tg}\beta$ i $\operatorname{tg}(\alpha\pm\beta)$, a mianownik jest niezerowy.</p>
+  <div class="widget"><header><span class="kind">Interaktywne</span><h3>Suma i różnica kątów: sprawdź wzory liczbowo</h3></header><div class="body" data-widget="sumdiff"></div></div>
+
+  <h3>6.3 Kąt podwojony</h3>
+  <p>Wstawiamy $\beta=\alpha$ do wzorów na sumę:</p>
+  <div class="formula"><div class="cap"><span>Kąt podwojony</span><span class="lvl lvl-r">ROZSZERZENIE</span></div>
+    $$\sin2\alpha=2\sin\alpha\cos\alpha$$
+    $$\cos2\alpha=\cos^2\alpha-\sin^2\alpha=2\cos^2\alpha-1=1-2\sin^2\alpha$$
+    $$\operatorname{tg}2\alpha=\frac{2\operatorname{tg}\alpha}{1-\operatorname{tg}^2\alpha}$$</div>
+  <p>Dwie ostatnie postacie $\cos2\alpha$ wynikają z jedynki trygonometrycznej: wystarczy zastąpić $\sin^2\alpha=1-\cos^2\alpha$ albo $\cos^2\alpha=1-\sin^2\alpha$. Wybierz tę postać, w której występuje funkcja, którą znasz.</p>
+  <div class="widget"><header><span class="kind">Interaktywne</span><h3>Kąt podwojony</h3></header><div class="body" data-widget="double"></div></div>
+
+  <h3>6.4 Przykłady</h3>
+  <div class="card"><h4>Przykład 1 · ★★ · <span class="lvl lvl-r">ROZSZERZENIE</span></h4>
+    <p>Oblicz dokładnie $\sin75^\circ$.</p>
+    $$\sin75^\circ=\sin(45^\circ+30^\circ)=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}+\frac{\sqrt2}{2}\cdot\frac12=\frac{\sqrt6+\sqrt2}{4}\approx0{,}966.$$</div>
+  <div class="card"><h4>Przykład 2 · ★★ · <span class="lvl lvl-r">ROZSZERZENIE</span></h4>
+    <p>Uprość $\sin(\alpha+\beta)\cos\beta-\cos(\alpha+\beta)\sin\beta$.</p>
+    <p>To wzór na sinus różnicy kątów $(\alpha+\beta)$ i $\beta$: $\sin\big((\alpha+\beta)-\beta\big)=\sin\alpha$.</p></div>
+  <div class="card"><h4>Przykład 3 · ★★★ · <span class="lvl lvl-r">ROZSZERZENIE</span></h4>
+    <p>Kąt $\alpha$ jest ostry, $\cos\alpha=\frac13$. Oblicz $\cos2\alpha$ i $\sin2\alpha$.</p>
+    <p>$\cos2\alpha=2\cos^2\alpha-1=\frac29-1=-\frac79$. Sinus: $\sin\alpha=\sqrt{1-\frac19}=\frac{2\sqrt2}{3}$ (kąt ostry), więc $\sin2\alpha=2\cdot\frac{2\sqrt2}{3}\cdot\frac13=\frac{4\sqrt2}{9}$. Kontrola: $\left(-\frac79\right)^2+\left(\frac{4\sqrt2}{9}\right)^2=\frac{49+32}{81}=1$ ✓.</p></div>
+
+  <div class="warn errors"><b class="t">Typowe błędy</b><ul>
+    <li>$\sin(\alpha+\beta)\ne\sin\alpha+\sin\beta$. Sprawdź na $\alpha=\beta=30^\circ$: $\sin60^\circ=\frac{\sqrt3}{2}$, ale $\sin30^\circ+\sin30^\circ=1$.</li>
+    <li>$\sin2\alpha\ne2\sin\alpha$. Poprawnie: $2\sin\alpha\cos\alpha$.</li>
+    <li>Pomylenie znaków w $\cos(\alpha\pm\beta)$: znak między składnikami jest <b>przeciwny</b> do znaku w kącie.</li></ul></div>
+
+  <div class="practice"><h3>Sprawdź się: quiz</h3><div data-quiz data-chapter="6"></div></div>
+  <div class="practice"><h3>Zadania z rozwiązaniami</h3><div data-tasks data-chapter="6"></div></div>
+  <div class="summary"><h3>Podsumowanie rozdziału 6</h3><ul>
+    <li>Jedno wyprowadzenie, $\cos(\alpha-\beta)$, daje wszystkie pozostałe wzory.</li>
+    <li>Kąt podwojony to szczególny przypadek sumy ($\beta=\alpha$). Trzy postacie $\cos2\alpha$ wybieramy zależnie od danych.</li></ul></div>
+</div></section>
+
+<!-- ============================================================= ROZDZIAŁ 7 -->
+<section class="chapter" id="rozdzial-7" data-level="r">
+<div class="wrap">
+  <div class="chapter-head"><div class="big">7</div><div>
+    <h2>Równania i nierówności trygonometryczne</h2>
+    <div class="tags"><span class="lvl lvl-r">ROZSZERZENIE</span></div></div></div>
+  <div class="goals"><h4>Po tym rozdziale potrafisz</h4><ul>
+    <li>rozwiązać równanie $\sin x=a$, $\cos x=a$, $\operatorname{tg}x=a$ i zapisać wszystkie rozwiązania,</li>
+    <li>rozwiązać równanie, w którym kąt jest postaci $bx$ lub równanie sprowadzalne do kwadratowego,</li>
+    <li>rozwiązać podstawową nierówność, korzystając z okręgu jednostkowego.</li></ul></div>
+
+  <h3>7.1 Równanie na okręgu</h3>
+  <p>Równanie $\sin x=a$ pytamy tak: <i>dla jakich kątów punkt okręgu ma rzędną $a$?</i> Rysujemy prostą $y=a$ i szukamy jej punktów wspólnych z okręgiem. Zwykle są dwa, bo prosta przecina okrąg dwa razy. Jeśli $|a|>1$, nie ma żadnego.</p>
+  <figure class="video-card" data-level="r">
+    <div class="vh"><b>Film 7: równania i nierówności</b><span class="speed" role="group" aria-label="Prędkość odtwarzania"></span></div>
+    <video controls playsinline preload="metadata" poster="img/Scena07_Rownania.jpg" width="1920" height="1080"><source src="video/Scena07_Rownania.mp4" type="video/mp4"><a href="video/Scena07_Rownania.mp4">Pobierz film</a></video>
+    <figcaption class="vf">Film rozwiązuje na okręgu: $\sin x=\frac12$, $\operatorname{tg}x=1$, nierówność $\sin x>\frac12$ i równanie kwadratowe względem $\sin x$.</figcaption>
+  </figure>
+  <div class="formula"><div class="cap"><span>Rozwiązania ogólne ($k\in\mathbb Z$)</span><span class="lvl lvl-r">ROZSZERZENIE</span></div>
+    $$\sin x=a\ (|a|\le1):\quad x=\arcsin a+2k\pi\ \text{ lub }\ x=\pi-\arcsin a+2k\pi$$
+    $$\cos x=a\ (|a|\le1):\quad x=\pm\arccos a+2k\pi$$
+    $$\operatorname{tg}x=a:\quad x=\operatorname{arctg}a+k\pi$$</div>
+  <p>Dla wartości z tabeli kąty znamy na pamięć (np. $\arcsin\frac12=\frac{\pi}{6}$). Dodajemy $2k\pi$ (pełne obroty) lub $k\pi$ dla tangensa, bo jego okres to $\pi$.</p>
+  <div class="widget"><header><span class="kind">Interaktywne</span><h3>Równania i nierówności na okręgu jednostkowym</h3></header><div class="body" data-widget="equation"></div></div>
+
+  <h3>7.2 Przykłady</h3>
+  <div class="card"><h4>Przykład 1 · ★★ · <span class="lvl lvl-r">ROZSZERZENIE</span></h4>
+    <p>Rozwiąż $\sin2x=\frac12$.</p>
+    <p>Podstawiamy $t=2x$: $t=\frac{\pi}{6}+2k\pi$ lub $t=\frac{5\pi}{6}+2k\pi$. Wracamy do $x$ (dzielimy <b>wszystko</b> przez $2$, także $2k\pi$):</p>
+    $$x=\frac{\pi}{12}+k\pi\quad\text{lub}\quad x=\frac{5\pi}{12}+k\pi,\qquad k\in\mathbb Z.$$</div>
+  <div class="card"><h4>Przykład 2 · ★★ · <span class="lvl lvl-r">ROZSZERZENIE</span></h4>
+    <p>Rozwiąż $\sin x=\cos x$.</p>
+    <p>Gdyby $\cos x=0$, to $\sin x=\pm1\ne0$, więc $\cos x\neq0$ i możemy podzielić przez $\cos x$: $\operatorname{tg}x=1$, czyli $x=\frac{\pi}{4}+k\pi$. (Podzielenie jest dozwolone, bo najpierw wykluczyliśmy zerowanie się dzielnika.)</p></div>
+  <div class="card"><h4>Przykład 3 · ★★★ · <span class="lvl lvl-r">ROZSZERZENIE</span></h4>
+    <p>Rozwiąż $2\sin^2x-\sin x-1=0$.</p>
+    <p>Niech $t=\sin x$, $t\in\langle-1,1\rangle$: $2t^2-t-1=0$, $\Delta=9$, $t=-\frac12$ lub $t=1$. Oba w dopuszczalnym przedziale.</p>
+    $$\sin x=1\Rightarrow x=\tfrac{\pi}{2}+2k\pi;\qquad\sin x=-\tfrac12\Rightarrow x=-\tfrac{\pi}{6}+2k\pi\ \text{lub}\ x=\tfrac{7\pi}{6}+2k\pi.$$</div>
+
+  <h3>7.3 Nierówności</h3>
+  <p>Przy nierówności $\sin x>a$ szukamy punktów okręgu <b>powyżej</b> prostej $y=a$ (łuk), a przy $\cos x>a$ punktów <b>na prawo</b> od prostej $x=a$. Końce łuku to rozwiązania odpowiedniego równania. Dla $>$ i $<$ końce są wyłączone (puste kółka), dla $\ge$ i $\le$ należą do rozwiązania.</p>
+  <div class="card"><h4>Przykład 4 · ★★★ · <span class="lvl lvl-r">ROZSZERZENIE</span></h4>
+    <p>Rozwiąż $\sin x<-\frac12$ w przedziale $\langle0,2\pi\rangle$.</p>
+    <p>$\sin x=-\frac12$ dla $x=\frac{7\pi}{6}$ i $x=\frac{11\pi}{6}$. Punkty poniżej prostej $y=-\frac12$ tworzą łuk między nimi:</p>
+    $$x\in\left(\tfrac{7\pi}{6},\tfrac{11\pi}{6}\right).$$</div>
+  <div class="warn errors"><b class="t">Typowe błędy</b><ul>
+    <li>Podanie tylko jednego z dwóch rozwiązań równania $\sin x=a$ lub $\cos x=a$.</li>
+    <li>Pominięcie okresu ($2k\pi$ lub $k\pi$) albo zastosowanie złego okresu dla tangensa.</li>
+    <li>Dzielenie przez $\sin x$ lub $\cos x$ bez sprawdzenia, czy nie tracimy rozwiązań. Wolisz wyłączyć wspólny czynnik przed nawias.</li>
+    <li>Brak sprawdzenia, że $t=\sin x$ musi należeć do $\langle-1,1\rangle$.</li></ul></div>
+
+  <div class="practice"><h3>Sprawdź się: quiz</h3><div data-quiz data-chapter="7"></div></div>
+  <div class="practice"><h3>Zadania z rozwiązaniami</h3><div data-tasks data-chapter="7"></div></div>
+  <div class="summary"><h3>Podsumowanie rozdziału 7</h3><ul>
+    <li>Równanie to pytanie o punkty okręgu na prostej. Rozwiązania ogólne uzyskujemy przez dodanie okresu.</li>
+    <li>Nierówność to łuk okręgu. Sprawdź, czy końce należą do rozwiązania.</li>
+    <li>Równanie sprowadzalne do kwadratowego: podstaw $t=\sin x$ (lub $\cos x$) i pamiętaj o ograniczeniu $t\in\langle-1,1\rangle$.</li></ul></div>
+</div></section>
+
+<!-- ============================================================= ROZDZIAŁ 8 -->
+<section class="chapter" id="rozdzial-8" data-level="mix">
+<div class="wrap">
+  <div class="chapter-head"><div class="big">8</div><div>
+    <h2>Pole trójkąta, twierdzenie cosinusów i twierdzenie sinusów</h2>
+    <div class="tags"><span class="lvl lvl-p">PODSTAWA: pole, tw. cosinusów</span><span class="lvl lvl-r" data-level="r">ROZSZERZENIE: tw. sinusów</span></div></div></div>
+  <div class="goals"><h4>Po tym rozdziale potrafisz</h4><ul>
+    <li>obliczyć pole trójkąta ze wzoru $P=\frac12ab\sin\gamma$,</li>
+    <li>zastosować twierdzenie cosinusów do wyznaczenia boku lub kąta i rozpoznać rodzaj trójkąta,</li>
+    <li data-level="r">zastosować twierdzenie sinusów i powiązać je z promieniem okręgu opisanego.</li></ul></div>
+
+  <p>Oznaczenia: bok $a$ leży naprzeciw kąta $\alpha$ (przy wierzchołku $A$), bok $b$ naprzeciw $\beta$, bok $c$ naprzeciw $\gamma$.</p>
+  <figure class="video-card" data-level="mix">
+    <div class="vh"><b>Film 8: pole, twierdzenie sinusów i cosinusów</b><span class="speed" role="group" aria-label="Prędkość odtwarzania"></span></div>
+    <video controls playsinline preload="metadata" poster="img/Scena08_TwierdzeniaTrojkat.jpg" width="1920" height="1080"><source src="video/Scena08_TwierdzeniaTrojkat.mp4" type="video/mp4"><a href="video/Scena08_TwierdzeniaTrojkat.mp4">Pobierz film</a></video>
+    <figcaption class="vf">Film wyprowadza wzór na pole z wysokości, z trzech wzorów na pole otrzymuje twierdzenie sinusów (z promieniem okręgu opisanego), a z tej samej wysokości twierdzenie cosinusów. Część o twierdzeniu sinusów i okręgu opisanym to <span class="lvl lvl-r">ROZSZERZENIE</span>.</figcaption>
+  </figure>
+
+  <h3>8.1 Pole trójkąta <span class="lvl lvl-p">PODSTAWA</span></h3>
+  <p>Poprowadźmy wysokość $h$ na bok $b$. W trójkącie prostokątnym o przeciwprostokątnej $a$ mamy $\sin\gamma=\frac{h}{a}$, więc $h=a\sin\gamma$. Zatem</p>
+  <div class="formula"><div class="cap"><span>Pole trójkąta</span><span class="lvl lvl-p">PODSTAWA</span></div>$$P=\frac12\,b\,h=\frac12\,ab\sin\gamma$$</div>
+  <p>Kąt $\gamma$ musi leżeć <b>między</b> bokami $a$ i $b$. Analogicznie $P=\frac12bc\sin\alpha=\frac12ac\sin\beta$.</p>
+  <p class="wnote">Dla kąta rozwartego wysokość leży poza trójkątem, ale wzór pozostaje prawdziwy, bo $\sin(180^\circ-\gamma)=\sin\gamma$.</p>
+
+  <h3>8.2 Twierdzenie cosinusów <span class="lvl lvl-p">PODSTAWA</span></h3>
+  <p>Ta sama wysokość dzieli bok $b$ na odcinki $a\cos\gamma$ oraz $b-a\cos\gamma$. Z twierdzenia Pitagorasa w trójkącie z bokiem $c$:</p>
+  $$c^2=h^2+(b-a\cos\gamma)^2=a^2\sin^2\gamma+b^2-2ab\cos\gamma+a^2\cos^2\gamma=a^2+b^2-2ab\cos\gamma.$$
+  <div class="formula"><div class="cap"><span>Twierdzenie cosinusów</span><span class="lvl lvl-p">PODSTAWA</span></div>
+    $$c^2=a^2+b^2-2ab\cos\gamma$$</div>
+  <p>Dla $\gamma=90^\circ$ mamy $\cos\gamma=0$ i wzór zamienia się w twierdzenie Pitagorasa. Gdy $\gamma<90^\circ$, bok $c^2<a^2+b^2$. Gdy $\gamma>90^\circ$, bok $c^2>a^2+b^2$. Dlatego twierdzenie cosinusów pozwala rozpoznać trójkąt ostro-, prosto- i rozwartokątny.</p>
+  <p>Kąt wyznaczamy ze wzoru przekształconego: $\cos\gamma=\dfrac{a^2+b^2-c^2}{2ab}$.</p>
+
+  <div class="widget" data-level="mix"><header><span class="kind">Interaktywne</span><h3>Kalkulator trójkąta: pole, cosinusy, sinusy</h3></header><div class="body" data-widget="solver"></div></div>
+
+  <div data-level="r">
+  <h3>8.3 Twierdzenie sinusów <span class="lvl lvl-r">ROZSZERZENIE</span></h3>
+  <p>Przyrównajmy trzy wzory na pole: $\frac12ab\sin\gamma=\frac12bc\sin\alpha=\frac12ac\sin\beta$. Dzielimy przez $\frac12abc$:</p>
+  <div class="formula"><div class="cap"><span>Twierdzenie sinusów</span><span class="lvl lvl-r">ROZSZERZENIE</span></div>
+    $$\frac{a}{\sin\alpha}=\frac{b}{\sin\beta}=\frac{c}{\sin\gamma}=2R$$</div>
+  <p><b>Skąd $2R$?</b> Narysuj średnicę $BB'$ okręgu opisanego. Trójkąt $BCB'$ jest prostokątny (kąt oparty na średnicy), a kąt przy $B'$ ma tę samą miarę co $\alpha$, bo oba są oparte na łuku $BC$ (dla $\alpha$ rozwartego jest on równy $180^\circ-\alpha$, a sinus ten sam). Stąd $\sin\alpha=\frac{a}{2R}$.</p>
+  <div class="note"><b class="t">Uwaga: dwa trójkąty</b>Jeśli znamy dwa boki i kąt <i>nieleżący między nimi</i>, kąt szukany ze wzoru $\sin\beta=\ldots$ może mieć dwie wartości: $\beta$ i $180^\circ-\beta$. Trzeba sprawdzić, czy suma kątów nie przekracza $180^\circ$.</div>
+  </div>
+
+  <h3>8.4 Przykłady</h3>
+  <div class="card"><h4>Przykład 1 · ★★ · <span class="lvl lvl-p">PODSTAWA</span></h4>
+    <p>Dane: $a=5$, $b=7$, $\gamma=60^\circ$. Oblicz $c$ i pole.</p>
+    $$c^2=25+49-2\cdot5\cdot7\cdot\tfrac12=39,\quad c=\sqrt{39};\qquad P=\tfrac12\cdot5\cdot7\cdot\tfrac{\sqrt3}{2}=\tfrac{35\sqrt3}{4}.$$</div>
+  <div class="card"><h4>Przykład 2 · ★★ · <span class="lvl lvl-p">PODSTAWA</span></h4>
+    <p>Boki trójkąta mają długości $7$, $8$, $9$. Oblicz cosinus największego kąta.</p>
+    <p>Największy kąt leży naprzeciw największego boku ($9$): $\cos\gamma=\frac{49+64-81}{2\cdot7\cdot8}=\frac{32}{112}=\frac27>0$. Kąt jest ostry, więc trójkąt jest ostrokątny.</p></div>
+  <div class="card" data-level="r"><h4>Przykład 3 · ★★ · <span class="lvl lvl-r">ROZSZERZENIE</span></h4>
+    <p>W trójkącie $a=8$, $\alpha=45^\circ$, $\beta=60^\circ$. Oblicz $b$ i promień okręgu opisanego.</p>
+    $$b=\frac{a\sin\beta}{\sin\alpha}=\frac{8\cdot\frac{\sqrt3}{2}}{\frac{\sqrt2}{2}}=\frac{8\sqrt3}{\sqrt2}=4\sqrt6;\qquad R=\frac{a}{2\sin\alpha}=\frac{8}{\sqrt2}=4\sqrt2.$$</div>
+  <div class="warn errors"><b class="t">Typowe błędy</b><ul>
+    <li>Użycie kąta, który nie leży między bokami $a$ i $b$, we wzorze na pole.</li>
+    <li>Pomylenie znaku w twierdzeniu cosinusów: jest „$-2ab\cos\gamma$”. Dla kąta rozwartego $\cos\gamma<0$ i bok $c$ wydłuża się.</li>
+    <li>Kalkulator w trybie RAD przy kątach podanych w stopniach.</li>
+    <li data-level="r">Pominięcie drugiego rozwiązania ($180^\circ-\beta$) w twierdzeniu sinusów.</li></ul></div>
+
+  <div class="practice"><h3>Sprawdź się: quiz</h3><div data-quiz data-chapter="8"></div></div>
+  <div class="practice"><h3>Zadania z rozwiązaniami</h3><div data-tasks data-chapter="8"></div></div>
+  <div class="summary"><h3>Podsumowanie rozdziału 8</h3><ul>
+    <li>Pole: $P=\frac12ab\sin\gamma$ (kąt między bokami).</li>
+    <li>Twierdzenie cosinusów: $c^2=a^2+b^2-2ab\cos\gamma$, uogólnienie twierdzenia Pitagorasa.</li>
+    <li data-level="r">Twierdzenie sinusów: $\frac{a}{\sin\alpha}=\frac{b}{\sin\beta}=\frac{c}{\sin\gamma}=2R$.</li></ul></div>
+</div></section>
+
+<!-- ============================================================= POWTÓRKA -->
+<section class="chapter" id="powtorka">
+<div class="wrap">
+  <div class="chapter-head"><div class="big">★</div><div><h2>Powtórka: fiszki, ściągawka, test</h2></div></div>
+  <h3>Fiszki</h3>
+  <p>Przeczytaj pytanie, spróbuj odpowiedzieć z pamięci, a potem kliknij kartę.</p>
+  <div class="widget"><header><span class="kind">Powtórka</span><h3>Fiszki z najważniejszymi wzorami</h3></header><div class="body" id="flash"></div></div>
+  <h3>Ściągawka</h3>
+  <div id="sheet"></div>
+  <h3>Test końcowy</h3>
+  <p>Dziesięć losowych pytań z całego kursu. Uwzględnia wybrany filtr poziomu.</p>
+  <div id="finaltest"></div>
+</div></section>
+
+<!-- ============================================================= ŹRÓDŁA -->
+<section class="chapter" id="zrodla" style="border-bottom:0">
+<div class="wrap">
+  <div class="chapter-head"><div class="big">i</div><div><h2>Źródła i klasyfikacja poziomów</h2></div></div>
+  <p>Oznaczenia <span class="lvl lvl-p">PODSTAWA</span> i <span class="lvl lvl-r">ROZSZERZENIE</span> wynikają z wymagań szczegółowych w dziale „Trygonometria” podstawy programowej dla liceum i technikum, na której opiera się matura z matematyki. Znacznik <span class="lvl lvl-x">UZUPEŁNIENIE</span> oznacza treści, których nie ma w tych wymaganiach (np. cotangens, wzory pochodne z jedynki), a które pomagają w zrozumieniu.</p>
+  <h3>Dokumenty CKE użyte do klasyfikacji</h3>
+  <ol class="sources">
+    <li>Rozporządzenie Ministra Edukacji z 28 czerwca 2024 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego (Dz.U. 2024 poz. 1019), dział „Trygonometria”, zakres podstawowy i rozszerzony: <a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/podstawa_programowa/DU_programowej_2024.pdf" target="_blank" rel="noopener">tekst na stronie CKE (PDF)</a>.</li>
+    <li>Informator o egzaminie maturalnym z matematyki od roku szkolnego 2022/2023, poziom podstawowy: <a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/Informator_EM2023_matematyka_PP.pdf" target="_blank" rel="noopener">PDF</a>.</li>
+    <li>Informator o egzaminie maturalnym z matematyki od roku szkolnego 2022/2023, poziom rozszerzony: <a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/Informator_EM2023_matematyka_PR.pdf" target="_blank" rel="noopener">PDF</a>.</li>
+    <li>Strona CKE z informatorami: <a href="https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2023/informatory/" target="_blank" rel="noopener">cke.gov.pl</a>.</li></ol>
+  <h3>Jak sklasyfikowano materiał</h3>
+  <div class="table-wrap text-left"><table><thead><tr><th>Zagadnienie</th><th>Poziom</th><th>Podstawa w wymaganiach CKE</th></tr></thead><tbody>
+    <tr><td>Definicje sin, cos, tg (kąty $0^\circ$–$180^\circ$), wartości dla $30^\circ,45^\circ,60^\circ$; $0^\circ$ i $90^\circ$ jako przypadki graniczne definicji</td><td><span class="lvl lvl-p">PODSTAWA</span></td><td>Trygonometria, zakres podstawowy, pkt 1</td></tr>
+    <tr><td>Trójkąt prostokątny: obliczanie boków i kątów</td><td><span class="lvl lvl-p">PODSTAWA</span></td><td>Trygonometria, zakres podstawowy (rozwiązywanie trójkątów prostokątnych) oraz Planimetria</td></tr>
+    <tr><td>$\sin^2\alpha+\cos^2\alpha=1$, $\operatorname{tg}\alpha=\frac{\sin\alpha}{\cos\alpha}$</td><td><span class="lvl lvl-p">PODSTAWA</span></td><td>Trygonometria, zakres podstawowy, pkt 2 (w informatorze: pkt 4)</td></tr>
+    <tr><td>Twierdzenie cosinusów, pole $P=\frac12ab\sin\gamma$</td><td><span class="lvl lvl-p">PODSTAWA</span></td><td>Trygonometria, zakres podstawowy, pkt 3 oraz Planimetria, pkt 2</td></tr>
+    <tr><td>Miara łukowa, radiany</td><td><span class="lvl lvl-r">ROZSZERZENIE</span></td><td>Trygonometria, zakres rozszerzony, pkt 1</td></tr>
+    <tr><td>Wykresy sin, cos, tg; okresowość</td><td><span class="lvl lvl-r">ROZSZERZENIE</span></td><td>Trygonometria, zakres rozszerzony, pkt 2–3</td></tr>
+    <tr><td>Wzory redukcyjne</td><td><span class="lvl lvl-r">ROZSZERZENIE</span></td><td>Trygonometria, zakres rozszerzony, pkt 4</td></tr>
+    <tr><td>Sinus, cosinus, tangens sumy i różnicy kątów; kąt podwojony</td><td><span class="lvl lvl-r">ROZSZERZENIE</span></td><td>Trygonometria, zakres rozszerzony, pkt 5</td></tr>
+    <tr><td>Równania i nierówności trygonometryczne</td><td><span class="lvl lvl-r">ROZSZERZENIE</span></td><td>Trygonometria, zakres rozszerzony, pkt 6 (informator PR: wymaganie „6R”: równania i nierówności)</td></tr>
+    <tr><td>Twierdzenie sinusów, rozwiązywanie dowolnych trójkątów</td><td><span class="lvl lvl-r">ROZSZERZENIE</span></td><td>Trygonometria, zakres rozszerzony, pkt 7–8</td></tr>
+    <tr><td>Znaki funkcji w III i IV ćwiartce, kąty $>180^\circ$ i ujemne</td><td><span class="lvl lvl-r">ROZSZERZENIE</span></td><td>Wynika z wymagań: definicje w zakresie podstawowym dotyczą kątów do $180^\circ$; kąty dowolne pojawiają się przy radianach, okresowości i wzorach redukcyjnych</td></tr>
+    <tr><td>Cotangens, $\sin\alpha=\cos(90^\circ-\alpha)$, $1+\operatorname{tg}^2\alpha=\frac{1}{\cos^2\alpha}$</td><td><span class="lvl lvl-x">UZUPEŁNIENIE</span></td><td>Nie występują w wymaganiach szczegółowych (sprawdzono tekst podstawy programowej i oba informatory)</td></tr></tbody></table></div>
+  <div class="note"><b class="t">Zastrzeżenia</b>Klasyfikacja jest moją interpretacją oficjalnych sformułowań i nie zastępuje lektury aktualnych komunikatów CKE. Wymagania ogólne (np. rozumowanie i dowodzenie) obowiązują na obu poziomach: proste dowody tożsamości z jedynki zaliczono do podstawy. Poziom podstawowy dotyczy kątów 0°–180°, więc ćwiartki III i IV oznaczono jako rozszerzenie.</div>
+  <footer>
+    <p>Animacje przygotowano w <a href="https://www.manim.community/" target="_blank" rel="noopener">Manim Community</a> na podstawie dołączonego pliku <code>trygonometria_manim.py</code>. Matematykę na stronie składa <a href="https://katex.org/" target="_blank" rel="noopener">KaTeX</a>. Strona działa offline po uruchomieniu lokalnego serwera (zobacz README).</p>
+  </footer>
+</div></section>
+</main>
+<button class="to-top" id="toTop" aria-label="Wróć na górę">↑</button>
+</body>
+</html>
